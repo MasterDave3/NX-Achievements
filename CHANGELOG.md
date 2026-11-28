@@ -5,25 +5,19 @@ the tags below.
 
 ## [Unreleased]
 
-- Stopped the boot2 watcher approach after the v0.3.1 marker build also failed
-  to launch: `watcher.boot` was never created, so Atmosphere was not starting
-  the sysmodule at all. The watcher is fully disabled on the SD again
-  (`boot2.flag.disabled-v031`, `exefs.nsp.disabled-v031`). Automatic in-game
-  notifications remain unavailable; the safe overlay remains installed.
-- Added an independent boot marker to the watcher using `fsdevMountSdmc()` and
-  `sd:/switch/achievements/watcher.boot`, so a launch can be confirmed even when
-  the raw `fsOpenSdCardFileSystem()` path fails. Also raised
-  `__nx_fs_num_sessions` from 1 to 4. Build is now v0.3.1.
-- Reworked the watcher to remove the boot-time `pmdmnt`/account service race:
-  `__appInit` now opens only `sm` and `fs`, the process waits 10 seconds, then
-  account services are initialized lazily. `pmdmnt` is no longer used at all;
-  detector state is keyed by configured title ID instead of the foreground
-  process. Build is now v0.3.0.
-- Disabled the experimental watcher on the SD card after repeated Atmosphère
-  crashes: both `boot2.flag` and `exefs.nsp` are renamed with `.disabled`, so the
-  module cannot start automatically or manually. Automatic in-game notifications
-  are unavailable until a stable replacement is validated; the safe overlay
-  remains installed.
+- Prepared watcher v0.4.0 with an Atmosphère-compatible NPDM. Its `MmuFlags` and
+  all kernel capabilities now match the known-good `sys-con` sysmodule
+  byte-for-byte except for the title ID and name. The missing
+  `disable_device_address_space_merge` flag and syscall `0x00` are the likely
+  reason HOS 23.5.0 silently refused to start v0.3.1.
+- Fixed a latent `smExit()` bug in v0.3.x: the SM session was closed in
+  `__appInit`, so the later lazy `accountInitialize()` would have failed even
+  after a successful launch. v0.4.0 keeps the sm/fs sessions open until
+  `__appExit`.
+- Moved the boot marker to after sm/fs initialization, so a missing
+  `watcher.boot` now proves the process was not launched.
+- v0.4.0 is built locally. It is not installed on the SD yet; the previous
+  disabled files remain untouched until the next SD write and boot test.
 - Replaced the overlay UI with a minimal safe build. Opening it no longer parses
   the full 21,643-entry catalog, enumerates installed titles, or calls
   `nsInitialize()`, so it cannot crash Atmosphère from heap exhaustion or

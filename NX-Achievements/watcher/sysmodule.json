@@ -11,6 +11,12 @@
     "pool_partition": 2,
     "is_64_bit": true,
     "address_space_type": 1,
+    "signature_key_generation": 0,
+    "optimize_memory_allocation": false,
+    "disable_device_address_space_merge": true,
+    "enable_alias_region_extra_size": false,
+    "prevent_code_reads": false,
+    "system_resource_size": "0",
     "filesystem_access": {
         "permissions": "0xffffffffffffffff"
     },
@@ -33,7 +39,7 @@
         {
             "type": "syscalls",
             "value": {
-                "svcUnknown": "0x6e",
+                "svcUnknown": "0x00",
                 "svcSetHeapSize": "0x01",
                 "svcSetMemoryPermission": "0x02",
                 "svcSetMemoryAttribute": "0x03",
@@ -133,6 +139,7 @@
                 "svcWriteDebugProcessMemory": "0x6b",
                 "svcSetHardwareBreakPoint": "0x6c",
                 "svcGetDebugThreadParam": "0x6d",
+                "svcUnknown": "0x6e",
                 "svcGetSystemInfo": "0x6f",
                 "svcCreatePort": "0x70",
                 "svcManageNamedPort": "0x71",

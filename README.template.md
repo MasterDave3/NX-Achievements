@@ -87,11 +87,11 @@ sd:/atmosphere/contents/6900000000000A01/toolbox.json     <- watcher/toolbox.jso
 sd:/atmosphere/contents/6900000000000A01/flags/boot2.flag  <- empty file
 ```
 
-Reboot CFW, then launch a game that has a rule in `detectors.txt`. The watcher
-reads that game's live account save only while the game is running. On its first
-successful read it records the current value silently so launching the game
-does not fire a fake unlock. Every later increment writes one Ultrahand toast
-and updates the matching line in `progress.txt`. Diagnostics are appended to
+Reboot CFW. The watcher polls the live account save for each title ID in
+`detectors.txt`. On its first successful read it records the current value
+silently so installing or launching the game does not fire a fake unlock. Every
+later increment writes one Ultrahand toast and updates the matching line in
+`progress.txt`. Diagnostics are appended to
 `sd:/switch/achievements/watcher.log`.
 
 Only Z-A `CZA_01` has a real detector right now. Every other goal and game still

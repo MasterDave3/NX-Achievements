@@ -51,7 +51,6 @@ void __libnx_initheap(void) {
 }
 
 void __appInit(void) {
-    writeBootMarker("__appInit\n");
     // Keep boot-time initialization minimal. pmdmnt/account are intentionally
     // NOT opened here: connecting to them as a boot2 sysmodule raced system
     // services and made dmnt abort with 0xffe. Account is initialized lazily
@@ -61,11 +60,14 @@ void __appInit(void) {
     Result rc = fsInitialize();
     if (R_FAILED(rc)) diagAbortWithResult(rc);
 
-    smExit();
+    // Keep the sm/fs sessions open. Closing sm here would make the later lazy
+    // accountInitialize() fail after boot.
+    writeBootMarker("__appInit ready\n");
 }
 
 void __appExit(void) {
     fsExit();
+    smExit();
 }
 
 }  // extern "C"
@@ -673,7 +675,7 @@ int main() {
         ensureDirectories();
     }
 
-    logMessage("NX-Achievements watcher v0.3.1 started\n");
+    logMessage("NX-Achievements watcher v0.4.0 started\n");
     const std::vector<Detector> detectors = loadDetectors();
     std::vector<DetectorState> states = statesFrom(detectors);
     logf("loaded %zu detector rule(s)\n", states.size());
