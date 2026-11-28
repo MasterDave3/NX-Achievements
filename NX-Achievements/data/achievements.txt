@@ -193,6 +193,7 @@
 0100F43008C44000|CZA_22|Hotel Z|Fully renovate Hotel Z
 0100F43008C44000|CZA_23|Post Game|Finish all post-game missions
 0100F43008C44000|CZA_24|Infinite Royale|Complete the endless Z-A Royale
+0100F43008C44000|CZA_25|All Missions|Complete all missions
 
 # Pokemon Scarlet (0100A3D008C5C000)
 0100A3D008C5C000|CSCARLET_01|Paldea Pokedex|Register all 400 Paldea Pokemon|400

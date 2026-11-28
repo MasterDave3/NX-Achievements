@@ -5,7 +5,7 @@ Switch title IDs come from [blawar/titledb](https://github.com/blawar/titledb);
 Steam achievement names/descriptions are mirrored from public Steam community pages.
 Non-Steam games use IGN-style checklist goals; sources are listed in `CHECKLIST_SOURCES.md`.
 
-**503 games · 21,643 achievements** (plus one global `FIRST_BOOT` goal)
+**503 games · 21,644 achievements** (plus one global `FIRST_BOOT` goal)
 
 IGN-style checklist goals cover all 227 non-Steam games, using IGN where available
 and other reputable checklists otherwise. 1529 goals across the catalog are countable
@@ -18,7 +18,7 @@ and other reputable checklists otherwise. 1529 goals across the catalog are coun
 | 3 | Mario Kart 8 Deluxe | `0100152000022000` | 34 |
 | 4 | Super Mario Odyssey | `0100000000010000` | 24 |
 | 5 | Super Smash Bros. Ultimate | `01006A800016E000` | 26 |
-| 6 | Pokemon Legends Z-A | `0100F43008C44000` | 24 |
+| 6 | Pokemon Legends Z-A | `0100F43008C44000` | 25 |
 | 7 | Pokemon Scarlet | `0100A3D008C5C000` | 24 |
 | 8 | Pokemon Violet | `01008F6008C5E000` | 24 |
 | 9 | Pokemon Legends Arceus | `01001F5010DFA000` | 25 |

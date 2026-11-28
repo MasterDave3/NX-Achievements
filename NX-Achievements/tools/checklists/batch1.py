@@ -165,6 +165,7 @@ GAMES = {
         ('CZA_22', 'Hotel Z', 'Fully renovate Hotel Z', 0),
         ('CZA_23', 'Post Game', 'Finish all post-game missions', 0),
         ('CZA_24', 'Infinite Royale', 'Complete the endless Z-A Royale', 0),
+        ('CZA_25', 'All Missions', 'Complete all missions', 0),
     ],
     'SCARLET': [
         ('CSCARLET_01', 'Paldea Pokedex', 'Register all 400 Paldea Pokemon', 400),

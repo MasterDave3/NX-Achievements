@@ -33,7 +33,7 @@ README.template.md      Source template for this README
 - Saves unlock state and counters to `sdmc:/switch/achievements/progress.txt`.
 - Countable goals show `current/target`; **A** adds 1, **X** subtracts 1, **Y** resets.
 - Shows `old  +1  ->  new` on every counter step, e.g. `1/10  +1  ->  2/10`.
-- 21,643 achievements across 503 games: IGN-style checklists for all 227 non-Steam
+- 21,644 achievements across 503 games: IGN-style checklists for all 227 non-Steam
   games, plus mirrored Steam names/descriptions for PC games ported to Switch.
 - Experimental automatic detection through a generic sysmodule that reads
   per-game rules from `sdmc:/switch/achievements/detectors.txt`, reads the live
@@ -170,6 +170,8 @@ the tags below.
 
 ### [Unreleased]
 
+- Added one more Pokémon Legends Z-A checklist goal: `CZA_25` **All Missions**
+  — “Complete all missions”. Catalog is now **503 games / 21,644 achievements**.
 - Prepared watcher v0.4.0 with an Atmosphère-compatible NPDM. Its `MmuFlags` and
   all kernel capabilities now match the known-good `sys-con` sysmodule
   byte-for-byte except for the title ID and name. The missing
@@ -184,7 +186,7 @@ the tags below.
 - v0.4.0 is built locally. It is not installed on the SD yet; the previous
   disabled files remain untouched until the next SD write and boot test.
 - Replaced the overlay UI with a minimal safe build. Opening it no longer parses
-  the full 21,643-entry catalog, enumerates installed titles, or calls
+  the full 21,644-entry catalog, enumerates installed titles, or calls
   `nsInitialize()`, so it cannot crash Atmosphère from heap exhaustion or
   service-session conflicts. The previous full UI is preserved at
   `NX-Achievements/tools/full_overlay_main.cpp.txt` and will be restored in
@@ -307,7 +309,7 @@ Switch title IDs come from [blawar/titledb](https://github.com/blawar/titledb);
 Steam achievement names/descriptions are mirrored from public Steam community pages.
 Non-Steam games use IGN-style checklist goals; sources are listed in `CHECKLIST_SOURCES.md`.
 
-**503 games · 21,643 achievements** (plus one global `FIRST_BOOT` goal)
+**503 games · 21,644 achievements** (plus one global `FIRST_BOOT` goal)
 
 IGN-style checklist goals cover all 227 non-Steam games, using IGN where available
 and other reputable checklists otherwise. 1529 goals across the catalog are countable
@@ -320,7 +322,7 @@ and other reputable checklists otherwise. 1529 goals across the catalog are coun
 | 3 | Mario Kart 8 Deluxe | `0100152000022000` | 34 |
 | 4 | Super Mario Odyssey | `0100000000010000` | 24 |
 | 5 | Super Smash Bros. Ultimate | `01006A800016E000` | 26 |
-| 6 | Pokemon Legends Z-A | `0100F43008C44000` | 24 |
+| 6 | Pokemon Legends Z-A | `0100F43008C44000` | 25 |
 | 7 | Pokemon Scarlet | `0100A3D008C5C000` | 24 |
 | 8 | Pokemon Violet | `01008F6008C5E000` | 24 |
 | 9 | Pokemon Legends Arceus | `01001F5010DFA000` | 25 |

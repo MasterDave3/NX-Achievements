@@ -5,6 +5,8 @@ the tags below.
 
 ## [Unreleased]
 
+- Added one more Pokémon Legends Z-A checklist goal: `CZA_25` **All Missions**
+  — “Complete all missions”. Catalog is now **503 games / 21,644 achievements**.
 - Prepared watcher v0.4.0 with an Atmosphère-compatible NPDM. Its `MmuFlags` and
   all kernel capabilities now match the known-good `sys-con` sysmodule
   byte-for-byte except for the title ID and name. The missing
@@ -19,7 +21,7 @@ the tags below.
 - v0.4.0 is built locally. It is not installed on the SD yet; the previous
   disabled files remain untouched until the next SD write and boot test.
 - Replaced the overlay UI with a minimal safe build. Opening it no longer parses
-  the full 21,643-entry catalog, enumerates installed titles, or calls
+  the full 21,644-entry catalog, enumerates installed titles, or calls
   `nsInitialize()`, so it cannot crash Atmosphère from heap exhaustion or
   service-session conflicts. The previous full UI is preserved at
   `NX-Achievements/tools/full_overlay_main.cpp.txt` and will be restored in
