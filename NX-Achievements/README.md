@@ -26,7 +26,9 @@ sd:/switch/achievements/achievements.txt   (from data/achievements.txt)
 ```
 
 Open Ultrahand with its hotkey (default: ZL + ZR + D-Pad Down) or Tesla, then select **NX-Achievements**.
-The first screen lists detected games. Press **A** on one to open its achievements.
+The installed build is the minimal safe overlay: three readable status pages of
+wide stacked cards; press **L/R** to change page. The full detected-games UI is
+preserved but not installed until crash-free boot is confirmed.
 Normal achievements use **A** to toggle lock/unlock. Countable achievements show
 `current/target`: **A** adds 1, **X** subtracts 1, and **Y** resets the count.
 Every counter step shows a one-row popup with the name/description on the left
@@ -47,9 +49,9 @@ TitleID|AchievementID|Name|Description[|Target]
 
 ## Achievement data
 
-`data/achievements.txt` currently contains **9,891 achievements for 228 games**:
+`data/achievements.txt` currently contains **21,644 achievements for 503 games**:
 
-- All 133 non-Steam games use IGN-style checklist goals (IGN where available,
+- All 227 non-Steam games use IGN-style checklist goals (IGN where available,
   other reputable checklists otherwise). Sources are in `CHECKLIST_SOURCES.md`.
 - PC games ported to Switch mirror their Steam achievement names and descriptions
   (for example Stardew Valley, Terraria, Hollow Knight, Silksong, Hades, Skyrim,

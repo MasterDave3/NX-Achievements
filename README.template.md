@@ -40,6 +40,9 @@ README.template.md      Source template for this README
   save, and writes Ultrahand notification JSON files. New games can be added by
   editing that data file without rebuilding the sysmodule.
 - First implemented detector: **Pokémon Legends Z-A** Lumiose Pokedex (`CZA_01`).
+- The currently installed Tesla overlay is the minimal safe build. It uses three
+  readable pages of wide stacked cards; press **L/R** to change page. The full
+  game-list UI is preserved but not installed until crash-free boot is confirmed.
 
 ## Build
 
@@ -75,7 +78,9 @@ sd:/switch/achievements/detectors.txt
 
 Then run **hekate → Tools → Fix Archive Bit** if you wrote from a computer.
 Boot CFW and open Ultrahand (default **ZL + ZR + D-Pad Down**) or Tesla.
-The first screen lists detected games; press **A** on one to open its achievements.
+The installed safe overlay shows three readable status pages; press **L/R** to
+change page. The full detected-games UI is not installed until hardware stability
+is confirmed.
 
 ### Automatic detection (Z-A proof of concept)
 
@@ -149,7 +154,7 @@ see `CHECKLIST_SOURCES.md` for the per-game sources.
 
 ## Testing status
 
-Not all achievements have been tested in game. The catalog is data-driven, so some
+Not all achievements have been been tested in game. The catalog is data-driven, so some
 goal names, descriptions, targets, or title IDs may still need correction.
 
 ## Limitations

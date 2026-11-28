@@ -40,6 +40,9 @@ README.template.md      Source template for this README
   save, and writes Ultrahand notification JSON files. New games can be added by
   editing that data file without rebuilding the sysmodule.
 - First implemented detector: **Pokémon Legends Z-A** Lumiose Pokedex (`CZA_01`).
+- The currently installed Tesla overlay is the minimal safe build. It uses three
+  readable pages of wide stacked cards; press **L/R** to change page. The full
+  game-list UI is preserved but not installed until crash-free boot is confirmed.
 
 ## Build
 
@@ -75,7 +78,9 @@ sd:/switch/achievements/detectors.txt
 
 Then run **hekate → Tools → Fix Archive Bit** if you wrote from a computer.
 Boot CFW and open Ultrahand (default **ZL + ZR + D-Pad Down**) or Tesla.
-The first screen lists detected games; press **A** on one to open its achievements.
+The installed safe overlay shows three readable status pages; press **L/R** to
+change page. The full detected-games UI is not installed until hardware stability
+is confirmed.
 
 ### Automatic detection (Z-A proof of concept)
 
@@ -149,7 +154,7 @@ see `CHECKLIST_SOURCES.md` for the per-game sources.
 
 ## Testing status
 
-Not all achievements have been tested in game. The catalog is data-driven, so some
+Not all achievements have been been tested in game. The catalog is data-driven, so some
 goal names, descriptions, targets, or title IDs may still need correction.
 
 ## Limitations
@@ -172,6 +177,10 @@ the tags below.
 
 - Added one more Pokémon Legends Z-A checklist goal: `CZA_25` **All Missions**
   — “Complete all missions”. Catalog is now **503 games / 21,644 achievements**.
+- Reworked the minimal safe overlay into three readable pages. Each page uses
+  three wide stacked cards with the label above the value, and **L/R** changes
+  page. Long paths and counts are no longer squeezed into the old narrow
+  right-hand column. No catalog parsing or extra services were added.
 - Prepared watcher v0.4.0 with an Atmosphère-compatible NPDM. Its `MmuFlags` and
   all kernel capabilities now match the known-good `sys-con` sysmodule
   byte-for-byte except for the title ID and name. The missing
@@ -183,8 +192,8 @@ the tags below.
   `__appExit`.
 - Moved the boot marker to after sm/fs initialization, so a missing
   `watcher.boot` now proves the process was not launched.
-- v0.4.0 is built locally. It is not installed on the SD yet; the previous
-  disabled files remain untouched until the next SD write and boot test.
+- v0.4.0 is built and installed on the SD; the boot result has not been checked
+  yet. The previous disabled files remain as backups until boot is confirmed.
 - Replaced the overlay UI with a minimal safe build. Opening it no longer parses
   the full 21,644-entry catalog, enumerates installed titles, or calls
   `nsInitialize()`, so it cannot crash Atmosphère from heap exhaustion or
