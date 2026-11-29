@@ -27,14 +27,15 @@ sd:/switch/achievements/achievements.txt   (from data/achievements.txt)
 ```
 
 Open Ultrahand with its hotkey (default: ZL + ZR + D-Pad Down) or Tesla, then select **NX-Achievements**.
-The installed build is a safe readable overlay that lists only games installed
-on the SD card under `/Nintendo/Contents`. Press **A** on a game to open its
-achievements and **B** to go back. Unsupported games and the full GitHub catalog
-are not shown in this list.
-Normal achievements use **A** to toggle lock/unlock. Countable achievements show
-`current/target`: **A** adds 1, **X** subtracts 1, and **Y** resets the count.
-Every counter step shows a one-row popup with the name/description on the left
-and `1/10  +1  ->  2/10` on the right; reaching the target shows an unlock popup.
+The overlay has two L/R pages. Page 1 lists only games installed on the SD card
+under `/Nintendo/Contents`, with ✔ for supported games and completion percentage.
+Page 2 shows the selected game's achievements with ✔ for completed goals and a
+percentage for each goal. The full GitHub catalog is not shown in the game list.
+Use **Up/Down** to highlight. On page 1, **A** opens the highlighted game. On
+page 2, **A** enables/unlocks or adds +1, **X** subtracts 1, **Y** resets, and
+**B** goes back. Every counter step shows a one-row popup with the name/description
+on the left and `old/target  +1  ->  new/target` on the right; the subtitle is
+just the percentage, e.g. `54%`.
 
 Progress is saved to `sd:/switch/achievements/progress.txt`.
 

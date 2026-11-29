@@ -25,7 +25,7 @@ README.template.md      Source template for this README
 
 ## Features
 
-- Reads the current application Title ID with `pmdmnt`.
+- Two-page **L/R** navigation: detected games, then the selected game's achievements.
 - Detects only installed games already present under `sdmc:/Nintendo/Contents`
   on the SD card. It does not use the `ns` service and does not list unsupported
   or merely catalogued titles. The full 503-game supported list is documentation
@@ -33,8 +33,10 @@ README.template.md      Source template for this README
 - Streams achievements from `sdmc:/switch/achievements/achievements.txt`.
 - Data-driven: adding games needs no rebuild of the `.ovl`.
 - Saves unlock state and counters to `sdmc:/switch/achievements/progress.txt`.
-- Countable goals show `current/target`; **A** adds 1, **X** subtracts 1, **Y** resets.
-- Shows `old  +1  ->  new` on every counter step, e.g. `1/10  +1  ->  2/10`.
+- Completed goals and supported games show ✔; every row shows a percentage such
+  as `54%`.
+- Press **A** to enable/unlock or add +1, **X** to subtract 1, **Y** to reset.
+- Shows `old/target  +1  ->  new/target` on every counter step.
 - 21,644 achievements across 503 games: IGN-style checklists for all 227 non-Steam
   games, plus mirrored Steam names/descriptions for PC games ported to Switch.
 - Experimental automatic detection through a generic sysmodule that reads
@@ -42,9 +44,10 @@ README.template.md      Source template for this README
   save, and writes Ultrahand notification JSON files. New games can be added by
   editing that data file without rebuilding the sysmodule.
 - First implemented detector: **Pokémon Legends Z-A** Lumiose Pokedex (`CZA_01`).
-- The currently installed Tesla overlay is a safe readable build. Its game list
-  shows only SD-installed titles with catalog entries, using tall rows with the
-  game name and achievement count on separate lines. The old `ns`-based full UI
+- The Tesla overlay is a safe readable build with two L/R pages. Page 1 shows
+  only SD-installed titles with catalog entries, a ✔ for supported games, and
+  completion percentage. Page 2 shows the selected game's achievements with ✔
+  for completed goals and a percentage for each goal. The old `ns`-based full UI
   is preserved but not installed because it crashed on HOS 23.5.0.
 
 ## Build
@@ -81,9 +84,10 @@ sd:/switch/achievements/detectors.txt
 
 Then run **hekate → Tools → Fix Archive Bit** if you wrote from a computer.
 Boot CFW and open Ultrahand (default **ZL + ZR + D-Pad Down**) or Tesla.
-The installed safe overlay lists only games installed on the SD card. Press **A**
-on one to open its achievements, **B** to go back, and **A/X/Y** on a goal to
-toggle, increment, decrement, or reset it.
+The installed safe overlay has two pages. Press **L/R** to switch between the
+detected SD-installed games and the selected game's achievements. Use **Up/Down**
+to highlight, **A** to open a game or enable/unlock/advance an achievement,
+**X/Y** to decrement/reset a counter, and **B** to go back.
 
 ### Automatic detection (Z-A proof of concept)
 

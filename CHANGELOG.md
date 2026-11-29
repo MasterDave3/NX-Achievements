@@ -12,6 +12,11 @@ the tags below.
   with entries in `achievements.txt`; the full 503-game supported catalog remains
   GitHub/documentation only. The catalog is streamed line by line, rows use tall
   two-line layout, and no `ns` service calls or extra fs sessions were added.
+- Added two-page **L/R** overlay navigation. Page 1 lists detected SD-installed
+  games with a ✔ for supported titles and completion percentage. Page 2 lists
+  that game's achievements with ✔ for completed goals and a percentage for each
+  goal. **A** enables/unlocks or adds +1, **X** subtracts 1, **Y** resets, and
+  the popup subtitle is now just the percentage, e.g. `54%`.
 - Prepared watcher v0.4.0 with an Atmosphère-compatible NPDM. Its `MmuFlags` and
   all kernel capabilities now match the known-good `sys-con` sysmodule
   byte-for-byte except for the title ID and name. The missing
