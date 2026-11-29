@@ -89,8 +89,8 @@ python3 tools/generate_readme.py
 
 ## Testing status
 
-Not all achievements have been tested in game. Some goal names, descriptions,
-targets, or title IDs may still need correction.
+Please note: not all achievements have been been tested in game. Some goal
+names, descriptions, targets, or title IDs may still need correction.
 
 ## Current limitations
 
