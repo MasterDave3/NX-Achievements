@@ -26,9 +26,11 @@ README.template.md      Source template for this README
 ## Features
 
 - Reads the current application Title ID with `pmdmnt`.
-- Detects installed games on NAND, the SD card, and an inserted game card with
-  the `ns` service, then shows the matching achievements for any game you open.
-- Loads achievements from `sdmc:/switch/achievements/achievements.txt`.
+- Detects only installed games already present under `sdmc:/Nintendo/Contents`
+  on the SD card. It does not use the `ns` service and does not list unsupported
+  or merely catalogued titles. The full 503-game supported list is documentation
+  for GitHub, not the overlay game list.
+- Streams achievements from `sdmc:/switch/achievements/achievements.txt`.
 - Data-driven: adding games needs no rebuild of the `.ovl`.
 - Saves unlock state and counters to `sdmc:/switch/achievements/progress.txt`.
 - Countable goals show `current/target`; **A** adds 1, **X** subtracts 1, **Y** resets.
@@ -40,9 +42,10 @@ README.template.md      Source template for this README
   save, and writes Ultrahand notification JSON files. New games can be added by
   editing that data file without rebuilding the sysmodule.
 - First implemented detector: **Pokémon Legends Z-A** Lumiose Pokedex (`CZA_01`).
-- The currently installed Tesla overlay is the minimal safe build. It uses three
-  readable pages of wide stacked cards; press **L/R** to change page. The full
-  game-list UI is preserved but not installed until crash-free boot is confirmed.
+- The currently installed Tesla overlay is a safe readable build. Its game list
+  shows only SD-installed titles with catalog entries, using tall rows with the
+  game name and achievement count on separate lines. The old `ns`-based full UI
+  is preserved but not installed because it crashed on HOS 23.5.0.
 
 ## Build
 
@@ -78,9 +81,9 @@ sd:/switch/achievements/detectors.txt
 
 Then run **hekate → Tools → Fix Archive Bit** if you wrote from a computer.
 Boot CFW and open Ultrahand (default **ZL + ZR + D-Pad Down**) or Tesla.
-The installed safe overlay shows three readable status pages; press **L/R** to
-change page. The full detected-games UI is not installed until hardware stability
-is confirmed.
+The installed safe overlay lists only games installed on the SD card. Press **A**
+on one to open its achievements, **B** to go back, and **A/X/Y** on a goal to
+toggle, increment, decrement, or reset it.
 
 ### Automatic detection (Z-A proof of concept)
 

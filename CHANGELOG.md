@@ -7,10 +7,11 @@ the tags below.
 
 - Added one more Pokémon Legends Z-A checklist goal: `CZA_25` **All Missions**
   — “Complete all missions”. Catalog is now **503 games / 21,644 achievements**.
-- Reworked the minimal safe overlay into three readable pages. Each page uses
-  three wide stacked cards with the label above the value, and **L/R** changes
-  page. Long paths and counts are no longer squeezed into the old narrow
-  right-hand column. No catalog parsing or extra services were added.
+- Reworked the minimal safe overlay into a readable installed-games list. It now
+  detects only titles present under `sdmc:/Nintendo/Contents` on the SD card and
+  with entries in `achievements.txt`; the full 503-game supported catalog remains
+  GitHub/documentation only. The catalog is streamed line by line, rows use tall
+  two-line layout, and no `ns` service calls or extra fs sessions were added.
 - Prepared watcher v0.4.0 with an Atmosphère-compatible NPDM. Its `MmuFlags` and
   all kernel capabilities now match the known-good `sys-con` sysmodule
   byte-for-byte except for the title ID and name. The missing

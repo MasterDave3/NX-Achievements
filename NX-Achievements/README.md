@@ -1,7 +1,8 @@
 # NX-Achievements
 
-An Ultrahand/Tesla overlay for Nintendo Switch that detects installed games on NAND,
-the SD card, and game cards, then shows achievement goals for the game you select.
+An Ultrahand/Tesla overlay for Nintendo Switch that detects only games installed
+under `sdmc:/Nintendo/Contents` on the SD card, then shows achievement goals for
+the game you select. The full supported-game catalog is GitHub documentation only.
 
 See `../CHANGELOG.md` for the version history.
 
@@ -26,9 +27,10 @@ sd:/switch/achievements/achievements.txt   (from data/achievements.txt)
 ```
 
 Open Ultrahand with its hotkey (default: ZL + ZR + D-Pad Down) or Tesla, then select **NX-Achievements**.
-The installed build is the minimal safe overlay: three readable status pages of
-wide stacked cards; press **L/R** to change page. The full detected-games UI is
-preserved but not installed until crash-free boot is confirmed.
+The installed build is a safe readable overlay that lists only games installed
+on the SD card under `/Nintendo/Contents`. Press **A** on a game to open its
+achievements and **B** to go back. Unsupported games and the full GitHub catalog
+are not shown in this list.
 Normal achievements use **A** to toggle lock/unlock. Countable achievements show
 `current/target`: **A** adds 1, **X** subtracts 1, and **Y** resets the count.
 Every counter step shows a one-row popup with the name/description on the left
